@@ -70,7 +70,7 @@ void Player::Update()
 		{
 			// ここで発射する
 			m_isLaunched = true;//発射済みにする
-			m_vec.x = -5.0f;        // 左方向への初速
+			m_vec.x = -3.0f;        // 左方向への初速
 			m_vec.y = -m_charge;//上方向に速度を与える
 			m_charge = 0;//チャージをリセットする
 		}

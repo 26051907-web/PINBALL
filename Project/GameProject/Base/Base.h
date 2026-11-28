@@ -9,6 +9,7 @@ enum {
     eType_Bumper,
     eType_Flipper,
     eType_Player,
+    eType_LifeItem,
     //eType_Enemy,
     //eType_Goal,
     //eType_Player_Attack,

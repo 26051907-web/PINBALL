@@ -5,6 +5,7 @@ class Bumper : public Base
 {
 public:
     CImage m_img;
+    bool m_isLeft;
 
     // ŽOŠpŒ`‚Ì’¸“_
     CVector2D m_a;
@@ -12,7 +13,7 @@ public:
     CVector2D m_c;
 
 public:
-    Bumper(const CVector2D& pos);
+    Bumper(const CVector2D& pos, bool isLeft = false);
 
     void Update();
     void Draw();

@@ -16,7 +16,7 @@ void MainLoop(void) {
 
 void Init(void)
 {
-	glClearColor(0.0, 0.0, 0.0, 0.0);
+	glClearColor(0.1, 0.1, 0.1, 0.0);
 
 	glEnable(GL_DEPTH_TEST);
 	glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
@@ -95,6 +95,11 @@ void Init(void)
 	ADD_RESOURCE("Flipper", CImage::CreateImage("Image/Flipper.png"));
 	ADD_RESOURCE("Spring", CImage::CreateImage("Image/Spring.png"));
 	ADD_RESOURCE("Bumper", CImage::CreateImage("Image/Bumper.png"));
+	ADD_RESOURCE("Life", CImage::CreateImage("Image/Life.png"));
+	ADD_RESOURCE("!Life", CImage::CreateImage("Image/!Life.png"));
+	ADD_RESOURCE("Egg", CImage::CreateImage("Image/Egg.png"));
+	ADD_RESOURCE("Pancake", CImage::CreateImage("Image/Pancake.png"));
+	ADD_RESOURCE("Purinn", CImage::CreateImage("Image/Purinn.png"));
 	new Title();
 
 
