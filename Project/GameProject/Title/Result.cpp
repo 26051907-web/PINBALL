@@ -2,9 +2,12 @@
 #include "Title.h"
 #include "Game/Game.h"
 
-Result::Result() :Base(eType_Result)
+Result::Result(bool isClear) :Base(eType_Result)
 {
+	m_isClear = isClear;
 	m_cnt = 0;
+
+	printf("isClear = %d\n", m_isClear);
 }
 
 void Result::Update()
@@ -31,4 +34,13 @@ void Result::Draw()
 		CVector2D(1920, 1080),
 		CVector4D(0.0f, 0.0f, 0.0f, 0.6f)
 	);
+
+	if (m_isClear)
+	{
+		//printf("GAME CLEAR!");
+	}
+	else
+	{
+		//printf("GAME OVER");
+	}
 }

@@ -5,9 +5,10 @@ class Result :public Base
 {
 private:
 	int m_cnt;
+	bool m_isClear;
 
 public:
-	Result();
+	Result(bool isClear);
 	void Update()override;
 	void Draw()override;
 

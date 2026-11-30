@@ -100,6 +100,8 @@ void Init(void)
 	ADD_RESOURCE("Egg", CImage::CreateImage("Image/Egg.png"));
 	ADD_RESOURCE("Pancake", CImage::CreateImage("Image/Pancake.png"));
 	ADD_RESOURCE("Purinn", CImage::CreateImage("Image/Purinn.png"));
+	ADD_RESOURCE("Goal", CImage::CreateImage("Image/Goal.png"));
+	ADD_RESOURCE("KeyItem", CImage::CreateImage("Image/KeyItem.png"));
 	new Title();
 
 

@@ -24,6 +24,8 @@
     <ClInclude Include="Game\Collision.h" />
     <ClInclude Include="Game\Flipper.h" />
     <ClInclude Include="Game\Game.h" />
+    <ClInclude Include="Game\Goal.h" />
+    <ClInclude Include="Game\KeyItem.h" />
     <ClInclude Include="Game\LifeItem.h" />
     <ClInclude Include="Game\Player.h" />
     <ClInclude Include="Game\SlopeWall.h" />
@@ -38,6 +40,8 @@
     <ClCompile Include="Game\Collision.cpp" />
     <ClCompile Include="Game\Flipper.cpp" />
     <ClCompile Include="Game\Game.cpp" />
+    <ClCompile Include="Game\Goal.cpp" />
+    <ClCompile Include="Game\KeyItem.cpp" />
     <ClCompile Include="Game\LifeItem.cpp" />
     <ClCompile Include="Game\Player.cpp" />
     <ClCompile Include="Game\SlopeWall.cpp" />

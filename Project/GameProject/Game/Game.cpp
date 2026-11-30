@@ -6,6 +6,8 @@
 #include "Game/SlopeWall.h"
 #include "Game/Bumper.h"
 #include "Game/LifeItem.h"
+#include "Game/Goal.h"
+#include "Game/KeyItem.h"
 
 Game::Game() :Base(eType_Scene)
 {
@@ -51,6 +53,9 @@ Game::Game() :Base(eType_Scene)
     new LifeItem(CVector2D(960, 450), "Purinn");
     new LifeItem(CVector2D(670, 300), "Pancake");
     new LifeItem(CVector2D(1250, 300), "Egg");
+
+    new KeyItem(CVector2D(960, 600));
+    new Goal(CVector2D(960, 300));
 }
 
 void::Game::Update()
@@ -72,7 +77,7 @@ void::Game::Update()
         {
             // ゲームオーバー処理
             Base::KillAll();
-            new Result();
+            new Result(false);
             //return でGameの更新を終了
             return;
         }
@@ -120,4 +125,12 @@ void Game::RecoverLife()
     {
         m_lives += 1;
     }
+}
+void Game::AcquireKey()
+{
+    m_hasKey = true;
+}
+bool Game::HasKey() const
+{
+    return m_hasKey;
 }
