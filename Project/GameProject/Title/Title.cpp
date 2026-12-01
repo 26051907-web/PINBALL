@@ -9,7 +9,7 @@ void Title::Update()
 {
 	if (m_cnt++ > 2 && PUSH(CInput::eButton1)) {
 		Base::KillAll();
-		new Game();
+		new Game(1);
 	}
 }
 void Title::Draw()

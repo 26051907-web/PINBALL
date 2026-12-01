@@ -15,6 +15,13 @@ Goal::Goal(const CVector2D& pos)
 }
 void Goal::Update()
 {
+    if (m_isTriggered)
+    {
+        return;
+    }
+
+    //OutputDebugString("Goal Update\n");
+
     Base* player = Base::FindObject(eType_Player);
     if (player != nullptr && CollisionCircle(player, this))
     {
@@ -25,11 +32,8 @@ void Goal::Update()
 
         if (game != nullptr && game->HasKey())
         {
-            // ゲームクリア処理
-            Base::KillAll();
-            new Result(true);
-            //return でGameの更新を終了
-            return;
+            m_isTriggered = true;//このゴールがすでに発動したか
+            game->RequestStageTransition();
         }
     }
 }

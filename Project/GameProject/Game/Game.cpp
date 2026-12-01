@@ -9,12 +9,17 @@
 #include "Game/Goal.h"
 #include "Game/KeyItem.h"
 
-Game::Game() :Base(eType_Scene)
+Game::Game(int stage) :Base(eType_Scene)
 {
     //Gameが残機3を覚えておける
     m_lives = 3;
     //復活待ちか
     m_isRespawning = false;
+    m_stage = stage;
+
+    OutputDebugString("Game constructor stage: ");
+    OutputDebugString(std::to_string(m_stage).c_str());
+    OutputDebugString("\n");
     
     m_lifeImg = COPY_RESOURCE("Life", CImage);
     m_lostImg = COPY_RESOURCE("!Life", CImage);
@@ -23,39 +28,88 @@ Game::Game() :Base(eType_Scene)
     m_lifeImg.SetCenter(16, 16);
     m_lostImg.SetCenter(16, 16);
 
-    new Player(CVector2D(960, 400));
+    if (m_stage == 1)
+    {
+        new Player(CVector2D(960, 400));
 
-	new Wall(CVector2D(225, 620));
-    new Wall(CVector2D(1695, 620));
+        new Wall(CVector2D(225, 620));
+        new Wall(CVector2D(1695, 620));
 
-    //小型壁
-    //new Wall(CVector2D(1295, 550), 30, 290);
-    new Wall(CVector2D(1395, 953), 30, 290);
+        //小型壁
+        //new Wall(CVector2D(1295, 550), 30, 290);
+        new Wall(CVector2D(1395, 953), 30, 290);
 
-    new SlopeWall(CVector2D(400, 0), true, 300);
-    new SlopeWall(CVector2D(1520, 0), false, 300);
+        new SlopeWall(CVector2D(400, 0), true, 300);
+        new SlopeWall(CVector2D(1520, 0), false, 300);
 
-    //new SlopeWall(CVector2D(400, 750), true, 450);//隙間なし
-    //new SlopeWall(CVector2D(527, 822), true, 305);//完全左右対称
-    new SlopeWall(CVector2D(499, 808), true, 335);
-    new SlopeWall(CVector2D(1393, 823), false, 305);
+        //new SlopeWall(CVector2D(400, 750), true, 450);//隙間なし
+        //new SlopeWall(CVector2D(527, 822), true, 305);//完全左右対称
+        new SlopeWall(CVector2D(499, 808), true, 335);
+        new SlopeWall(CVector2D(1393, 823), false, 305);
 
-    new SlopeWall(CVector2D(400, 905), true, 380);
-    new SlopeWall(CVector2D(1393, 970), false, 300);
+        new SlopeWall(CVector2D(400, 905), true, 380);
+        new SlopeWall(CVector2D(1393, 970), false, 300);
 
-    //中央
-	new Flipper(CVector2D(800, 980),true);
-	new Flipper(CVector2D(1120, 980), false);
+        //中央
+        new Flipper(CVector2D(800, 980), true);
+        new Flipper(CVector2D(1120, 980), false);
 
-    new Bumper(CVector2D(720, 450));
-    new Bumper(CVector2D(1200, 450),true);//左向き
+        new Bumper(CVector2D(720, 450));
+        new Bumper(CVector2D(1200, 450), true);//左向き
 
-    new LifeItem(CVector2D(960, 450), "Purinn");
-    new LifeItem(CVector2D(670, 300), "Pancake");
-    new LifeItem(CVector2D(1250, 300), "Egg");
+        new LifeItem(CVector2D(960, 450), "Purinn");
+        new LifeItem(CVector2D(670, 300), "Pancake");
+        new LifeItem(CVector2D(1250, 300), "Egg");
 
-    new KeyItem(CVector2D(960, 600));
-    new Goal(CVector2D(960, 300));
+        new KeyItem(CVector2D(960, 600));
+        new Goal(CVector2D(960, 300));
+    }
+    else if (m_stage == 2)
+    {
+        new Player(CVector2D(960, 400));
+
+        new Wall(CVector2D(225, 620));
+        new Wall(CVector2D(1695, 620));
+
+        //小型壁
+        new Wall(CVector2D(1395, 953), 30, 290);
+
+        new SlopeWall(CVector2D(499, 808), true, 335);
+        new SlopeWall(CVector2D(1393, 823), false, 305);
+
+        new SlopeWall(CVector2D(400, 905), true, 380);
+        new SlopeWall(CVector2D(1393, 970), false, 300);
+
+        //中央
+        new Flipper(CVector2D(800, 980), true);
+        new Flipper(CVector2D(1120, 980), false);
+
+        new KeyItem(CVector2D(960, 600));
+        new Goal(CVector2D(960, 300));
+    }
+    else if (m_stage == 3)
+    {
+        new Player(CVector2D(960, 400));
+
+        new Wall(CVector2D(225, 620));
+        new Wall(CVector2D(1695, 620));
+
+        //小型壁
+        new Wall(CVector2D(1395, 953), 30, 290);
+
+        new SlopeWall(CVector2D(499, 808), true, 335);
+        new SlopeWall(CVector2D(1393, 823), false, 305);
+
+        new SlopeWall(CVector2D(400, 905), true, 380);
+        new SlopeWall(CVector2D(1393, 970), false, 300);
+
+        //中央
+        new Flipper(CVector2D(800, 980), true);
+        new Flipper(CVector2D(1120, 980), false);
+
+        new KeyItem(CVector2D(960, 600));
+        new Goal(CVector2D(960, 300));
+    }
 }
 
 void::Game::Update()
@@ -133,4 +187,31 @@ void Game::AcquireKey()
 bool Game::HasKey() const
 {
     return m_hasKey;
+}
+int Game::GetStage() const
+{
+    return m_stage;
+}
+void Game::RequestStageTransition()
+{
+    m_isStageTransitionRequested = true;//ステージ移動予約
+}
+void Game::ProcessStageTransition()
+{
+    if (!m_isStageTransitionRequested) return;//切り替え要求がなければ何もしない
+
+    int stage = m_stage;//現在のステージ番号を保存
+
+    m_isStageTransitionRequested = false;
+
+    Base::KillAll();//今のステージのオブジェクトを消す準備
+
+    if (stage < 3)
+    {
+        new Game(stage + 1);//次のステージを生成
+    }
+    else
+    {
+        new Result(true);//最終クリア
+    }
 }

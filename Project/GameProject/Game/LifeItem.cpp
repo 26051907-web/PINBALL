@@ -7,9 +7,9 @@ LifeItem::LifeItem(const CVector2D& pos, const std::string& imgName)
 {
     m_imgName = COPY_RESOURCE(imgName, CImage);
     m_pos = pos;
-    m_rad = 29;
-    m_imgName.SetCenter(29, 29);
-    m_imgName.SetSize(58, 58);
+    m_rad = 39;
+    m_imgName.SetCenter(39, 39);
+    m_imgName.SetSize(77, 77);
 
 }
 void LifeItem::Update()

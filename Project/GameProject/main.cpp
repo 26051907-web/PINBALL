@@ -1,17 +1,25 @@
 #include "Base/Base.h"
 #include "Game/Player.h"
 #include "Title/Title.h"
+#include "Game/Game.h"
 
 void MainLoop(void) {
 	//--------------------------------------------------------------
 	//ゲーム中の動きはここに書く
 	//ゲーム中はこの関数_を1秒間に60回呼び出している
 	//--------------------------------------------------------------
-	Base::CheckKillAll();
+	Base::CheckKillAll();//前フレームに削除予約されたオブジェクトを削除
 	Base::UpdateAll();
 	Base::CollisionAll();
 	Base::DrawAll();
-	
+
+	Base* scene = Base::FindObject(eType_Scene);
+	Game* game = dynamic_cast<Game*>(scene);
+
+	if (game != nullptr)
+	{
+		game->ProcessStageTransition();//遷移要求があれば、ここでステージを切り替える
+	}
 }
 
 void Init(void)

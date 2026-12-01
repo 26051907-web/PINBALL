@@ -17,7 +17,7 @@ void Result::Update()
 	//Zキーを押したらもう一度ゲームを開始
 	if (m_cnt > 30 && PUSH(CInput::eButton1)) {
 		Base::KillAll();
-		new Game();
+		new Game(1);
 	}
 	//タイトルに戻る
 	if (m_cnt > 30 && PUSH(CInput::eButton3)) {

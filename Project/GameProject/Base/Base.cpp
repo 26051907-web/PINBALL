@@ -176,7 +176,7 @@ std::vector<Base*> Base::FindObjects(int type)
     //リストの先頭から末尾まで繰り返し
     //typeが一致するオブジェクト配列を返却する
     for (auto& b : m_list) {
-        if (b->m_type == type) {
+        if (b->m_type == type && !b->m_kill) {
             //見つけたオブジェクトを追加
             ret.push_back(b);
         }
