@@ -116,6 +116,8 @@ void Init(void)
 	ADD_RESOURCE("Purinn", CImage::CreateImage("Image/Purinn.png"));
 	ADD_RESOURCE("Omu", CImage::CreateImage("Image/Omu.png"));
 	ADD_RESOURCE("Cake", CImage::CreateImage("Image/Cake.png"));
+
+	ADD_RESOURCE("Effect", CImage::CreateImage("Image/smoke_Anim.png"));
 	
 	ADD_RESOURCE("KeyItem", CImage::CreateImage("Image/KeyItem.png"));
 	ADD_RESOURCE("Goal", CImage::CreateImage("Image/Goal.png"));

@@ -15,7 +15,7 @@ enum {
     eType_Goal,
     //eType_Player_Attack,
     //eType_Enemy_Attack,
-    //eType_Effect,
+    eType_Effect,
     eType_UI,
     eType_Scene,
     eType_Result,

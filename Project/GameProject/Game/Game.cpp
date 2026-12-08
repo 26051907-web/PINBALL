@@ -62,7 +62,7 @@ Game::Game(int stage) :Base(eType_Scene)
         new LifeItem(CVector2D(1250, 300), "Egg");
 
         new KeyItem(CVector2D(960, 600));
-        new Goal(CVector2D(960, 300));
+        new Goal(CVector2D(960, 100));
     }
     else if (m_stage == 2)
     {
