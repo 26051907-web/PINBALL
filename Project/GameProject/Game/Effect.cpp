@@ -39,7 +39,7 @@ void Effect::Update()
 
     m_timer += 1.0f / 60.0f;
 
-    if (m_timer >= 0.7f)//0.7秒経ったらエフェクトを削除する
+    if (m_timer >= 0.9f)//0.7秒経ったらエフェクトを削除する
     {
         SetKill();
     }
