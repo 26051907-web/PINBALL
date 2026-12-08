@@ -12,7 +12,8 @@ private:
 	CImage m_lifeImg;   // 通常の残機 表示用
 	CImage m_lostImg;   // 失った残機 表示用
 
-	int m_stage = 1;
+	//int m_stage = 1;
+	int m_stage = 2;
 public:
 	Game(int stage);
 	void Update()override;

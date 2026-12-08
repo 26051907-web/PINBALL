@@ -24,7 +24,7 @@ void MainLoop(void) {
 
 void Init(void)
 {
-	glClearColor(0.1, 0.1, 0.1, 0.0);
+	glClearColor(0.5, 0.5, 0.5, 0.0);
 
 	glEnable(GL_DEPTH_TEST);
 	glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
@@ -97,19 +97,28 @@ void Init(void)
 	//ÉQÅ[ÉÄãNìÆéûÇ…àÍìxÇæÇØåƒÇŒÇÍÇÈ
 	//-----------------------------------------------------
 	ADD_RESOURCE("Player", CImage::CreateImage("Image/Player.png"));
+	ADD_RESOURCE("Spring", CImage::CreateImage("Image/Spring.png"));
+
 	ADD_RESOURCE("Title", CImage::CreateImage("Image/Title.png"));
+
 	ADD_RESOURCE("Wall", CImage::CreateImage("Image/Wall.png"));
 	ADD_RESOURCE("SlopeWall", CImage::CreateImage("Image/SlopeWall.png"));
+
 	ADD_RESOURCE("Flipper", CImage::CreateImage("Image/Flipper.png"));
-	ADD_RESOURCE("Spring", CImage::CreateImage("Image/Spring.png"));
+
 	ADD_RESOURCE("Bumper", CImage::CreateImage("Image/Bumper.png"));
+
 	ADD_RESOURCE("Life", CImage::CreateImage("Image/Life.png"));
 	ADD_RESOURCE("!Life", CImage::CreateImage("Image/!Life.png"));
+
 	ADD_RESOURCE("Egg", CImage::CreateImage("Image/Egg.png"));
 	ADD_RESOURCE("Pancake", CImage::CreateImage("Image/Pancake.png"));
 	ADD_RESOURCE("Purinn", CImage::CreateImage("Image/Purinn.png"));
-	ADD_RESOURCE("Goal", CImage::CreateImage("Image/Goal.png"));
+	ADD_RESOURCE("Omu", CImage::CreateImage("Image/Omu.png"));
+	ADD_RESOURCE("Cake", CImage::CreateImage("Image/Cake.png"));
+	
 	ADD_RESOURCE("KeyItem", CImage::CreateImage("Image/KeyItem.png"));
+	ADD_RESOURCE("Goal", CImage::CreateImage("Image/Goal.png"));
 	new Title();
 
 

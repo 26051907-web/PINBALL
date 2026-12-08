@@ -2,18 +2,34 @@
 #include "Game/KeyItem.h"
 #include "Game/Game.h"
 
+static TexAnim _Key[] = {
+
+    {0,7},
+    {1,7},
+    {2,7},
+    {3,7},
+    {4,7},
+    {5,7},
+};
+
+TexAnimData AnimData[] = {
+    ANIMDATA(_Key),
+};
 KeyItem::KeyItem(const CVector2D& pos)
     :Base(eType_KeyItem)
 {
     m_img = COPY_RESOURCE("KeyItem", CImage);
     m_pos = pos;
-    m_rad = 16;
-    m_img.SetCenter(16, 16);
-    //m_img.SetSize(32, 32);
+    m_rad = 40;
+    m_img.SetCenter(40, 40);
+    m_img.SetSize(80, 80);
 
+    m_img.Load("Image/Key_Anim.png", AnimData, 80, 80);
+    m_img.ChangeAnimation(0, true);
 }
 void KeyItem::Update()
 {
+    m_img.UpdateAnimation();
     //プレイヤーを1体探して、そのポインタを player に保存する
     Base* player = Base::FindObject(eType_Player);
     //プレイヤーが存在して、自身(アイテム）と接触している
@@ -34,5 +50,6 @@ void KeyItem::Update()
 void KeyItem::Draw()
 {
     m_img.SetPos(m_pos);
+    m_img.SetSize(80, 80);
     m_img.Draw();
 }

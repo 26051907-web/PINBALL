@@ -71,8 +71,18 @@ Game::Game(int stage) :Base(eType_Scene)
         new Wall(CVector2D(225, 620));
         new Wall(CVector2D(1695, 620));
 
+        new Wall(CVector2D(960, -750));
+        new Wall(CVector2D(675, -750));
+        new Wall(CVector2D(1245, -750));
+
         //è¨å^ï«
         new Wall(CVector2D(1395, 953), 30, 290);
+
+        //new SlopeWall(CVector2D(400, 0), true, 300);
+        //new SlopeWall(CVector2D(1520, 0), false, 300);
+
+        new SlopeWall(CVector2D(442, 500), true, 300);
+        new SlopeWall(CVector2D(1480, 312), false, 550);
 
         new SlopeWall(CVector2D(499, 808), true, 335);
         new SlopeWall(CVector2D(1393, 823), false, 305);
@@ -84,8 +94,16 @@ Game::Game(int stage) :Base(eType_Scene)
         new Flipper(CVector2D(800, 980), true);
         new Flipper(CVector2D(1120, 980), false);
 
+        new Flipper(CVector2D(710, 653), true);
+        //new Flipper(CVector2D(1120, 780), false);
+
+        new Bumper(CVector2D(1050, 400), true);//ç∂å¸Ç´
+
+        new LifeItem(CVector2D(500, 450), "Omu");
+        new LifeItem(CVector2D(1250, 300), "Cake");
+
         new KeyItem(CVector2D(960, 600));
-        new Goal(CVector2D(960, 300));
+        new Goal(CVector2D(560, 300));
     }
     else if (m_stage == 3)
     {
