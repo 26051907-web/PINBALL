@@ -9,20 +9,20 @@ Bumper::Bumper(const CVector2D& pos, bool isLeft) :Base(eType_Bumper)
     m_pos = pos;
     m_isLeft = isLeft;
     m_img.m_flipH = m_isLeft;
-    m_img.SetSize(128, 128);
-    m_img.SetCenter(64, 64);
+    m_img.SetSize(96, 96);
+    m_img.SetCenter(48, 48);
 
     if (m_isLeft)
     {
-        m_a = CVector2D(pos.x + 64, pos.y - 64);//右下 頂点
-        m_b = CVector2D(pos.x + 64, pos.y + 64);//右上 頂点
-        m_c = CVector2D(pos.x - 64, pos.y);//左中央 頂点
+        m_a = CVector2D(pos.x + 48, pos.y - 48);//右下 頂点
+        m_b = CVector2D(pos.x + 48, pos.y + 48);//右上 頂点
+        m_c = CVector2D(pos.x - 48, pos.y);//左中央 頂点
     }
     else//三角形の頂点 右向き
     {
-        m_a = CVector2D(pos.x - 64, pos.y - 64);//左下 頂点
-        m_b = CVector2D(pos.x - 64, pos.y + 64);//左上 頂点
-        m_c = CVector2D(pos.x + 64, pos.y);//右中央 頂点
+        m_a = CVector2D(pos.x - 48, pos.y - 48);//左下 頂点
+        m_b = CVector2D(pos.x - 48, pos.y + 48);//左上 頂点
+        m_c = CVector2D(pos.x + 48, pos.y);//右中央 頂点
     }
 }
 void Bumper::Update()

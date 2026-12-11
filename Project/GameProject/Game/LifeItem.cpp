@@ -37,7 +37,7 @@ void LifeItem::Update()
         {
             game->RecoverLife();
             SetKill();
-            new Effect(m_pos);
+            new Effect(m_pos, eEffect_Life);
         }
     }
 }

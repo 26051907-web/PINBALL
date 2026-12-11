@@ -18,7 +18,7 @@ void Result::Update()
 	if (m_cnt > 30 && PUSH(CInput::eButton1)) {
 		Base::KillAll();
 		//new Game(1);
-		new Game(2);
+		new Game(1);
 	}
 	//ƒ^ƒCƒgƒ‹‚É–ß‚é
 	if (m_cnt > 30 && PUSH(CInput::eButton3)) {

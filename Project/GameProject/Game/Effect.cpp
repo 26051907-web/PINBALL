@@ -21,16 +21,40 @@ TexAnimData EffectAnimData[] = {
     ANIMDATA(_Effect),
 };
 
-Effect::Effect(const CVector2D& pos)
+static TexAnim _KeyEffect[] = {
+    {0, 4},
+    {1, 4},
+    {2, 4},
+    {3, 4},
+    {4, 4},
+};
+
+TexAnimData KeyEffectAnimData[] = {
+    ANIMDATA(_KeyEffect),
+};
+
+Effect::Effect(const CVector2D& pos, EffectType type)
     : Base(eType_Effect)
 {
-    m_img = COPY_RESOURCE("Effect", CImage);
     m_pos = pos;
 
+    if (type == eEffect_Life)
+    {
+        m_lifeTime = 56.0f / 60.0f;
+
+        m_img = COPY_RESOURCE("Effect", CImage);
+        m_img.Load("Image/smoke_Anim.png", EffectAnimData, 80, 80);
+    }
+    else if (type == eEffect_Key)
+    {
+        m_lifeTime = 20.0f / 60.0f;
+
+        m_img = COPY_RESOURCE("KeyEffect", CImage);
+        m_img.Load("Image/star_Anim.png", KeyEffectAnimData, 80, 80);
+    }
+    
     m_img.SetCenter(40, 40);
     m_img.SetSize(80, 80);
-
-    m_img.Load("Image/smoke_Anim.png", EffectAnimData, 80, 80);
     m_img.ChangeAnimation(0, false);
 }
 void Effect::Update()
@@ -39,7 +63,7 @@ void Effect::Update()
 
     m_timer += 1.0f / 60.0f;
 
-    if (m_timer >= 0.9f)//0.7秒経ったらエフェクトを削除する
+    if (m_timer >= m_lifeTime)//それぞれに設定した寿命で消える
     {
         SetKill();
     }

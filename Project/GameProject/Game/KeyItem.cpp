@@ -1,6 +1,7 @@
 #include "Base/Base.h"
 #include "Game/KeyItem.h"
 #include "Game/Game.h"
+#include "Game/Effect.h"
 
 static TexAnim _Key[] = {
 
@@ -44,6 +45,7 @@ void KeyItem::Update()
         {
             game->AcquireKey();
             SetKill();
+            new Effect(m_pos, eEffect_Key);
         }
     }
 }

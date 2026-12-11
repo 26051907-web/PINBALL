@@ -8,9 +8,9 @@ Goal::Goal(const CVector2D& pos)
 {
     m_img = COPY_RESOURCE("Goal", CImage);
     m_pos = pos;
-    m_rad = 16;
-    m_img.SetCenter(16, 16);
-    //m_img.SetSize(32, 32);
+    m_rad = 24;
+    m_img.SetCenter(24, 24);
+    m_img.SetSize(48, 48);
 
 }
 void Goal::Update()

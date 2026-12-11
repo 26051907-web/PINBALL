@@ -49,7 +49,7 @@ void Init(void)
 	CInput::SetButton(0, CInput::eButton4, 'V');
 	CInput::SetButton(0, CInput::eButton6, 'A');
 	CInput::SetButton(0, CInput::eButton7, 'D');
-	CInput::SetButton(0, CInput::eButton8, 'S');
+	CInput::SetButton(0, CInput::eButton8, 'W');
 	CInput::SetButton(0, CInput::eButton5, VK_SPACE);
 	CInput::SetButton(0, CInput::eButton10, VK_RETURN);
 	CInput::SetButton(0, CInput::eUp, VK_UP);
@@ -116,21 +116,16 @@ void Init(void)
 	ADD_RESOURCE("Purinn", CImage::CreateImage("Image/Purinn.png"));
 	ADD_RESOURCE("Omu", CImage::CreateImage("Image/Omu.png"));
 	ADD_RESOURCE("Cake", CImage::CreateImage("Image/Cake.png"));
+	ADD_RESOURCE("Takoyaki", CImage::CreateImage("Image/Takoyaki.png"));
 
 	ADD_RESOURCE("Effect", CImage::CreateImage("Image/smoke_Anim.png"));
+	ADD_RESOURCE("KeyEffect", CImage::CreateImage("Image/star_Anim.png"));
 	
 	ADD_RESOURCE("KeyItem", CImage::CreateImage("Image/KeyItem.png"));
 	ADD_RESOURCE("Goal", CImage::CreateImage("Image/Goal.png"));
 	new Title();
 
-
-
-
-
-
-
 }
-
 
 void Release()
 {

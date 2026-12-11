@@ -35,6 +35,10 @@ Game::Game(int stage) :Base(eType_Scene)
         new Wall(CVector2D(225, 620));
         new Wall(CVector2D(1695, 620));
 
+        new Wall(CVector2D(960, -750));
+        new Wall(CVector2D(675, -750));
+        new Wall(CVector2D(1245, -750));
+
         //小型壁
         //new Wall(CVector2D(1295, 550), 30, 290);
         new Wall(CVector2D(1395, 953), 30, 290);
@@ -51,18 +55,29 @@ Game::Game(int stage) :Base(eType_Scene)
         new SlopeWall(CVector2D(1393, 970), false, 300);
 
         //中央
-        new Flipper(CVector2D(800, 980), true);
-        new Flipper(CVector2D(1120, 980), false);
+        new Flipper(CVector2D(800, 970), true);
+        new Flipper(CVector2D(1120, 970), false);
 
-        new Bumper(CVector2D(720, 450));
-        new Bumper(CVector2D(1200, 450), true);//左向き
+        //壁隣接組
+        new Bumper(CVector2D(500, 450));
+        new Bumper(CVector2D(1420, 450), true);//左向き
 
-        new LifeItem(CVector2D(960, 450), "Purinn");
-        new LifeItem(CVector2D(670, 300), "Pancake");
-        new LifeItem(CVector2D(1250, 300), "Egg");
+        new Bumper(CVector2D(760, 170));
+        new Bumper(CVector2D(1160, 170), true);//左向き
 
-        new KeyItem(CVector2D(960, 600));
-        new Goal(CVector2D(960, 100));
+        new Bumper(CVector2D(720, 380));
+        new Bumper(CVector2D(1200, 380), true);//左向き
+
+        new Bumper(CVector2D(780, 600));
+        new Bumper(CVector2D(1140, 600), true);//左向き
+
+        new LifeItem(CVector2D(960, 590), "Purinn");
+        new LifeItem(CVector2D(960, 450), "Pancake");
+        new LifeItem(CVector2D(1250, 275), "Egg");
+        new LifeItem(CVector2D(670, 275), "Takoyaki");
+
+        new KeyItem(CVector2D(500, 370));
+        new Goal(CVector2D(960, 202));
     }
     else if (m_stage == 2)
     {
@@ -75,35 +90,31 @@ Game::Game(int stage) :Base(eType_Scene)
         new Wall(CVector2D(675, -750));
         new Wall(CVector2D(1245, -750));
 
+        //チャッピー提案
+        new SlopeWall(CVector2D(440, 250), true, 260);
+        new SlopeWall(CVector2D(820, 400), false, 260);
+        new SlopeWall(CVector2D(440, 550), true, 260);
+
+        new Bumper(CVector2D(780, 790), true);
+
         //小型壁
         new Wall(CVector2D(1395, 953), 30, 290);
 
-        //new SlopeWall(CVector2D(400, 0), true, 300);
-        //new SlopeWall(CVector2D(1520, 0), false, 300);
-
-        new SlopeWall(CVector2D(442, 500), true, 300);
-        new SlopeWall(CVector2D(1480, 312), false, 550);
+        new SlopeWall(CVector2D(400, 0), true, 300);
+        new SlopeWall(CVector2D(1520, 0), false, 300);
 
         new SlopeWall(CVector2D(499, 808), true, 335);
         new SlopeWall(CVector2D(1393, 823), false, 305);
-
-        new SlopeWall(CVector2D(400, 905), true, 380);
-        new SlopeWall(CVector2D(1393, 970), false, 300);
 
         //中央
         new Flipper(CVector2D(800, 980), true);
         new Flipper(CVector2D(1120, 980), false);
 
-        new Flipper(CVector2D(710, 653), true);
-        //new Flipper(CVector2D(1120, 780), false);
-
-        new Bumper(CVector2D(1050, 400), true);//左向き
-
-        new LifeItem(CVector2D(500, 450), "Omu");
-        new LifeItem(CVector2D(1250, 300), "Cake");
+        //new LifeItem(CVector2D(500, 450), "Omu");
+        //new LifeItem(CVector2D(1250, 300), "Cake");
 
         new KeyItem(CVector2D(960, 600));
-        new Goal(CVector2D(560, 300));
+        new Goal(CVector2D(960, 202));
     }
     else if (m_stage == 3)
     {
